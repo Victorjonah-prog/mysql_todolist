@@ -1,6 +1,7 @@
 from sqlalchemy import Column, Integer, String, Boolean, ForeignKey
 from sqlalchemy.orm import relationship
 from database import Base
+from datetime import datetime
 
 class User(Base):
     __tablename__ = "users"
@@ -8,6 +9,7 @@ class User(Base):
     username = Column(String(50))
     password = Column(String(100))
     tasks = relationship("Task", back_populates="owner")
+    # created_at = Column(DateTime, default=func.now()) 
 
 class Task(Base):
     __tablename__ = "tasks"
